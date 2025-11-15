@@ -1,0 +1,602 @@
+% Beamer Presentation: Imaginary Quadratic Fields and Binary Quadratic Forms
+% Theme: Copenhagen, Language: English
+\documentclass[10pt]{beamer}
+\usetheme{Copenhagen}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm, mathtools}
+\usepackage{microtype}
+\usepackage{hyperref}
+\beamertemplatenavigationsymbolsempty
+
+\title{Quadratische Formen \& imaginär-quadratische Körper}
+\author{Danial Shirazi}
+\date{\today}
+\institute{RPTU Kaiserslautern}
+
+\begin{document}
+
+\begin{frame}
+    \titlepage
+\end{frame}
+
+%---------------------------------
+\begin{frame}{Inhaltsübersicht}
+  \tableofcontents
+\end{frame}
+
+%---------------------------------
+\section{Historischer Überblick}
+
+\begin{frame}{Pierre de Fermat (1601–1665)}
+  \begin{columns}
+    \column{0.65\textwidth}
+    \begin{itemize}
+      \item 1640: Brief an Mersenne über Primzahlen als Summe zweier Quadrate $p = x^2 + y^2$
+      \item 1654: Briefe an Pascal – Primzahlen der Form $p = x^2 + n y^2$
+      \item Beweise nicht angegeben („\textit{Cuius rei demonstrationem mirabilem sane detexi...}“)
+      \item Ausgangspunkt für spätere Untersuchungen
+    \end{itemize}
+    \column{0.35\textwidth}
+    \vspace{-1em}
+    \begin{center}
+      \includegraphics[width=0.9\textwidth]{Images/Fermat.jpg}\\
+      {\small Pierre de Fermat}
+    \end{center}
+  \end{columns}
+\end{frame}
+
+%---------------------------------
+\begin{frame}{Leonhard Euler (1707–1783)}
+  \begin{columns}
+    \column{0.65\textwidth}
+    \begin{itemize}
+      \item 1729: Briefwechsel mit Goldbach – Interesse an Fermats Resultaten
+      \item 1732: Zeigt $2^{32} + 1$ ist nicht prim ($641 \mid 2^{32}+1$)
+      \item 1749: Beweis für Primzahlen der Form $p = x^2 + y^2$
+      \item Versucht, Fermats Vermutungen allgemein zu beweisen
+      \item Erste Ansätze zur quadratischen Reziprozität
+    \end{itemize}
+    \column{0.35\textwidth}
+    \vspace{-1em}
+    \begin{center}
+      \includegraphics[width=0.9\textwidth]{Images/Euler.jpg}\\
+      {\small Leonhard Euler}
+    \end{center}
+  \end{columns}
+\end{frame}
+
+%---------------------------------
+\begin{frame}{Joseph-Louis Lagrange (1736–1813)}
+  \begin{columns}
+    \column{0.65\textwidth}
+    \begin{itemize}
+      \item \textit{Recherches d’Arithmétique} (1773–1775)
+      \item Systematische Untersuchung quadratischer Formen
+      \item Einführung der Äquivalenz von Formen (anders als Gauss)
+      \item Ziel: Klassifikation und Anwendung auf Zahlentheorie (Genus Theory)
+      \item Reduktion definit und indefinite Formen
+    \end{itemize}
+    \column{0.35\textwidth}
+    \vspace{-1em}
+    \begin{center}
+      \includegraphics[width=0.9\textwidth]{Images/Lagrange.jpg}\\
+      {\small Joseph-Louis Lagrange}
+    \end{center}
+  \end{columns}
+\end{frame}
+
+%---------------------------------
+\begin{frame}[plain]
+  \begin{center}
+    \textbf{\Large Recherches d’Arithmétique}
+    
+    \vspace{0.5cm}
+    \includegraphics[width=0.65\textwidth]{Images/Recherches d’Arithmétique.jpeg}
+  \end{center}
+\end{frame}
+
+%---------------------------------
+\begin{frame}{Legendre (1752–1833)}
+  \begin{columns}
+    \column{0.65\textwidth}
+    \begin{itemize}
+      \item 1785: \textit{Recherches d'analyse indéterminée}
+      \item 1789: \textit{Essai sur la Théorie des Nombres}
+      \item Erster Beweis des quadratischen Reziprozitätsgesetzes
+      \item Einführung des Legendresymbols $\left(\frac{a}{p}\right)$
+      \item Verwendung quadratischer Formen zur Untersuchung von
+            Primzahlen $p = 4nx + a$
+    \end{itemize}
+    \column{0.35\textwidth}
+    \vspace{-1em}
+    \begin{center}
+      \includegraphics[width=0.9\textwidth]{Images/Legendre.jpg}\\
+      {\small Adrien-Marie Legendre}
+    \end{center}
+  \end{columns}
+\end{frame}
+
+%---------------------------------
+\begin{frame}{Gauss (1777–1855)}
+  \begin{columns}
+    \column{0.65\textwidth}
+    \begin{itemize}
+      \item \textit{Disquisitiones Arithmeticae} (1801)
+      \item Präzise Definition quadratischer Formen und Äquivalenzen
+      \item Theorie der Komposition von Formen
+      \item Vollständige und systematische Behandlung der Theorie
+      \item Übergang zu imaginär-quadratischen Zahlkörpern
+    \end{itemize}
+    \column{0.35\textwidth}
+    \vspace{-1em}
+    \begin{center}
+      \includegraphics[width=0.9\textwidth]{Images/Gauss.jpg}\\
+      {\small Carl Friedrich Gauss}
+    \end{center}
+  \end{columns}
+\end{frame}
+
+\section{Theorie der quadratische Formen}
+%---------------------------------
+\begin{frame}{Quadratische Form}
+  \begin{itemize}
+    \item<2-> Eine \textbf{(binäre) quadratische Form (QF)} ist ein homogenes Polynom
+      \[
+        f(x, y) = a x^2 + b x y + c y^2, \quad a,b,c \in \mathbb{Z}.
+      \]
+    \item<3-> Die Form heißt \textbf{primitiv}, falls $\gcd(a,b,c) = 1$.
+    \item<4-> Matrixdarstellung:
+      \[
+        f(x,y) = 
+        \begin{pmatrix} x & y \end{pmatrix}
+        \begin{pmatrix}
+          a & \tfrac{b}{2} \\
+          \tfrac{b}{2} & c
+        \end{pmatrix}
+        \begin{pmatrix} x \\ y \end{pmatrix}.
+      \]
+    \item<4-> Die Matrix
+      \[
+        A_f =
+        \begin{pmatrix}
+          a & \tfrac{b}{2} \\
+          \tfrac{b}{2} & c
+        \end{pmatrix}
+      \]
+      heißt die \textbf{assoziierte symmetrische Matrix} von $f$.
+  \end{itemize}
+\end{frame}
+
+%---------------------------------
+\begin{frame}{Bemerkung}
+  \begin{itemize}
+    \item<1-> Zur Kurzschreibweise:
+          \[
+            f = (a, b, c) \quad \text{für } f(x, y) = a x^2 + b x y + c y^2.
+          \]
+    \item<2-> Jede quadratische Form $f = (a, b, c)$ kann als Vielfaches einer \textbf{primitiven Form} geschrieben werden. 
+    \item<3-> Quadratische Form $f$ heißt ... 
+        \begin{enumerate}
+            \item positiv definit, wenn $f(x,y) >0$ für alle $(x,y) \neq (0,0),$
+            \item negativ definit, wenn $f(x,y) <0$ für alle $(x,y) \neq (0,0),$
+            \item indefinite sonst.
+        \end{enumerate}
+  \end{itemize}
+\end{frame}
+
+%---------------------------------
+\begin{frame}{Diskriminante einer quadratischen Form}
+  Für eine quadratische Form $f = (a,b,c)$, heißt
+  \[
+    D = b^2 - 4ac
+  \]
+  die \textbf{Diskriminante} von $f$.
+  \\[0.5em]
+
+  \textbf{Proposition.}
+  \begin{itemize}
+    \item<2-> $D$ ist eine ganze Zahl mit $D \equiv 0 \pmod{4}$ oder $D \equiv 1 \pmod{4}$.
+    \item<3-> Jede ganze Zahl $D$ mit $D \equiv 0,1 \pmod{4}$ ist die Diskriminante einer quadratischen Form.
+    \item<4-> Es gilt:
+      \[
+        D = -4 \cdot \det(A_f),
+        \quad 
+        A_f =
+        \begin{pmatrix}
+          a & \tfrac{b}{2} \\
+          \tfrac{b}{2} & c
+        \end{pmatrix}.
+      \]
+  \end{itemize}
+\end{frame}
+
+%---------------------------------
+\begin{frame}{Eigenschaften}
+  \begin{itemize}
+    \item Wenn $D < 0$ und $a > 0$, dann ist $f$ \textbf{positiv definit}.  
+          Wenn $D < 0$ und $a < 0$, dann \textbf{negativ definit}.
+    \item Wenn $D > 0$, dann ist $f$ \textbf{indefinit}.
+    \item Bei definiten Formen gibt es nur \textbf{endlich viele Lösungen} in $\mathbb{Z}^2$.
+    \item Eine Zahl $n$ wird \textbf{von $f$ dargestellt}, wenn $f(x,y) = n$ lösbar ist.  
+          Die Darstellung heißt \textbf{primitiv}, wenn $\gcd(x, y) = 1$.
+  \end{itemize}
+\end{frame}
+
+%---------------------------------
+\begin{frame}{Darstellung und Minimum-Problem}
+  Sei $f = (a,b,c)$ eine quadratische Form.
+  \pause 
+  \begin{alertblock}{Darstellungsproblem}
+    Welche Zahlen $n \in \mathbb{Z}$ können durch $f$ dargestellt werden? Wie viele Darstellungen gibt es?
+  \end{alertblock}
+  \pause
+  \begin{alertblock}{Minimum-Problem}
+    Finde ein nichttriviales $(x, y) \in \mathbb{Z}^2$ mit $\vert f(x,y) \vert$ minimal.
+  \end{alertblock}
+  \pause
+  Minimum-Problem ist äquivalent zur Suche des kürzesten Vektors in einem zweidimensionalen Gitter (Shortest Lattice Vector, SLV).
+  \pause
+  Für höherdimensionale Gitter: \textbf{vermutlich NP-schwer}.
+\end{frame}
+
+%---------------------------------
+\begin{frame}{Äquivalenz von quadratischen Formen}
+  Zwei quadratische Formen $f = (a,b,c)$ und $g = (a^\prime, b^\prime, c^\prime)$ sind \textbf{äquivalent}, $f \sim g$, wenn es eine invertierbare ganzzahlige Transformation gibt:
+  \[
+    \begin{pmatrix} x \\ y \end{pmatrix} \mapsto
+    \begin{pmatrix} p & q \\ r & s \end{pmatrix} 
+    \begin{pmatrix} x \\ y \end{pmatrix}, 
+    \quad p,q,r,s \in \mathbb{Z},\; ps-qr = \pm 1,
+  \]
+  sodass $g(x,y) = f(px+qy, rx+sy)$.  
+  \pause
+  Falls die Transformation \textbf{Determinante 1} hat ($ps-qr=1$), dann sind $f$ und $g$ \textbf{strikt äquivalent (properly equivalent)}, $f \sim^p g$.
+  \pause
+  \begin{itemize}
+    \item GL$_2(\mathbb{Z})$-Operation $\Rightarrow$ allgemeine Äquivalenz
+    \item SL$_2(\mathbb{Z})$-Operation $\Rightarrow$ strikte Äquivalenz
+    \item Durch die Gruppenoperation ist Äquivalenz eine \textbf{Äquivalenzrelation}.
+  \end{itemize}
+\end{frame}
+
+%---------------------------------
+\begin{frame}{Assoziierten Matrix unter Koordinatentransformation}
+  Sei $f = (a,b,c)$ und $A_f$ die \textbf{assoziierte Matrix} von $f$.
+  Für die transformierte Form $f^\prime(x,y) = f(px+qy, rx+sy)$ gilt:
+  \[
+    A_{f^\prime} = \det(U) \, U^{\mathsf{T}} A_f U.
+  \]
+  Wenn man die Multiplikation explizit ausführt, ergibt sich:
+  \begin{align*}
+    f^\prime(x,y) = f(p,q)\, x^2 + (2(apr + cqs)+ b(ps + qr))xy + f(r,s)\, y^2.
+  \end{align*}
+\end{frame}
+
+%---------------------------------
+\begin{frame}{Invarianten unter Äquivalenz von Formen}
+  \textbf{Beobachtungen:}
+  \begin{itemize}
+    \item<1-> Falls $n$ durch $f$ darstellbar ist, dann ist $n$ auch darstellbar
+          durch jede zu $f$ äquivalente oder strikt äquivalente Form.  
+    \item<2-> Primitive Formen werden unter Koordinatentransformationen auf primitive Formen abgebildet.
+    \item<3-> Zwei äquivalente Formen besitzen dasselbe \textbf{Minimum}.
+    \item<4-> Die \textbf{Diskriminante} bleibt invariant:
+          \[
+            D(f') = D(f).
+          \]
+    \item<5-> Falls $f$ positiv oder negativ definit ist:
+      \begin{itemize}
+        \item<5-> Strikte Äquivalenz (Determinante $1$) erhält das Vorzeichen.
+        \item<5-> Äquivalenz mit Determinante $-1$ vertauscht positiv/negativ definierte Formen.
+      \end{itemize}
+    \item<6-> Indefinite Formen bleiben unter jeder Äquivalenz indefinit.
+  \end{itemize}
+\end{frame}
+
+%---------------------------------
+\begin{frame}{Automorphismen einer quadratischen Form}
+  \pause
+  \begin{itemize}
+    \item Eine Matrix $U \in \mathrm{GL}_2(\mathbb{Z})$ heißt \textbf{Automorphismus} von $f$, wenn
+          \[
+            f(U(x,y)) = f(x,y).
+          \]
+          Äquivalent:
+          \[
+            A_f = \det(U)\, U^{\mathsf{T}} A_f U.
+          \]
+    \pause
+    \item Ist zusätzlich $\det(U) = 1$, so heißt $U$ \textbf{strikter Automorphismus}.
+  \end{itemize}
+  \pause
+  \vspace{0.5em}
+  \only{\textbf{Beispiele:}
+  \[
+    I_2, \; -I_2 \text{ sind immer Automorphismen von } f.
+  \]
+  }<4>
+  \pause
+  Die Menge aller Automorphismen von $f$ bildet eine \textbf{Gruppe} unter Matrixmultiplikation:
+          \[
+            \mathrm{Aut}(f) = \{\, U \in \mathrm{GL}_2(\mathbb{Z}) \mid f(U(x,y)) = f(x,y) \,\}.
+          \]
+  \pause
+  Die Menge der strikten Automorphismen ist eine \textbf{Untergruppe}:
+          \[
+            \mathrm{Aut}^+(f) = \mathrm{Aut}(f) \cap \mathrm{SL}_2(\mathbb{Z}).
+          \]
+\end{frame}
+
+%---------------------------------
+\begin{frame}{Pell-Gleichung und Automorphismen}
+  \textbf{Theorem:}
+  \pause
+  Sei $f$ eine primitive quadratische Form mit Diskriminante $D$.
+  Dann besteht eine \textbf{Bijektion}
+  \[
+    \{(x,y) \in \mathbb{Z}^2 \mid x^2 - D y^2 = \pm 4\}
+      \;\longleftrightarrow\;
+    \{\text{Automorphismen von } f\}.
+  \]
+  Lösungen der Gleichung
+  \[
+    x^2 - D y^2 = 4
+  \]
+  entsprechen genau den \textbf{strikten Automorphismen} von $f$.\\
+  \pause
+  \textbf{Folgerung:}
+  \begin{itemize}
+    \item Die Automorphismengruppen aller primitiven Formen mit fixer Diskriminante $D$
+          sind \textbf{isomorph}.
+    \item Die obige Bijektion ist sogar ein \textbf{Gruppenhomomorphismus}.
+  \end{itemize}
+\end{frame}
+
+%---------------------------------
+\begin{frame}{Bemerkung}
+  \begin{itemize}
+    \item Das Finden von Lösungen der Pell-Gleichung ist im Allgemeinen sehr schwierig,
+          insbesondere für große $|D|$.
+    \pause
+    \item Ist $f$ \textbf{positiv definit}, so ist $\mathrm{Aut}(f)$ \textbf{endlich};
+          für alle negativen Diskriminanten kann sie vollständig klassifiziert werden.
+    \pause
+    \item Für \textbf{indefinite} Formen ist die Struktur der Automorphismengruppe
+          wesentlich komplizierter.  
+  \end{itemize}
+\end{frame}
+
+%---------------------------------
+\begin{frame}{Darstellungsproblem}
+  \textbf{Idee:}  
+  Wir betrachten den Fall, dass eine Form $f$ eine Zahl $m$ \textbf{eigentlich darstellt}, 
+  da dieser Fall einfacher zu behandeln ist.\\
+  \pause
+  \vspace{0.5em}
+  \textbf{Theorem:}
+  Eine Form $f$ stellt $m$ eigentlich dar 
+  genau dann, wenn $f$ \textbf{äquivalent} ist zu einer Form
+  \[
+    g = (m, B, C), \quad B, C \in \mathbb{Z}.
+  \]
+
+  \pause
+  \vspace{0.5em}
+  \textbf{Bemerkung:}
+  \begin{itemize}
+    \item Es wäre äußerst nützlich, für jede Äquivalenzklasse von Formen mit fixer Diskriminante $D$
+          eine \textbf{kanonische Repräsentantin} zu besitzen.
+    \pause
+    \item Damit könnten wir einfach entscheiden, ob zwei Formen äquivalent sind!
+  \end{itemize}
+
+  \vspace{0.5em}
+  \centering
+  \alert{Genau das leistet die \textbf{Reduktionstheorie}.}
+\end{frame}
+
+%---------------------------------
+\begin{frame}{Klassengruppe der Formen}
+  Wir beschränken uns nun auf \textbf{positiv definite} Formen mit Diskriminante $D < 0$.
+  \pause
+  \begin{align*}
+    \mathcal{F}_D \coloneqq \{&\text{Äquivalenzklassen positiv} \\
+     &\text{definiter Formen mit Diskriminante } D\}.
+  \end{align*}
+  Diese Menge nennen wir die \textbf{Klassengruppe der Formen}.\\
+  \pause
+  \textbf{Notation:}
+  Auch für eine Klasse schreiben wir der Einfachheit halber $f = (a,b,c)$.\\
+  \pause
+  \textbf{Ziel:}
+  Wir werden später zeigen, dass $\mathcal{F}_D$ 
+  eine \textbf{Gruppe} bildet unter der \textbf{Komposition von Formen}.
+\end{frame}
+
+%---------------------------------
+\begin{frame}{Reduzierte Formen}
+  Sei $f = (a,b,c)$ eine positiv definite quadratische Form mit Diskriminante $D < 0$.
+  \pause
+  \[
+    f \text{ heißt \textbf{reduziert}}, \quad
+    \text{wenn } 
+    \begin{cases}
+      -a < b \le a < c, & \text{oder} \\
+      0 \le b \le a = c.
+    \end{cases}
+  \]
+  \pause
+  \vspace{1em}
+  \textbf{Theorem:}  
+  Jede Äquivalenzklasse in $\mathcal{F}_D$
+  enthält \textbf{genau eine reduzierte Form}.\\
+  \pause
+  \vspace{1em}
+  \textbf{Folgerungen:}
+  \begin{itemize}
+    \item Reduzierte Formen liefern \textbf{kanonische Repräsentanten}
+          der Äquivalenzklassen.
+    \pause
+    \item Die \textbf{Klassengruppe der Formen} $\mathcal{F}_D$ ist daher \textbf{endlich}.
+  \end{itemize}
+\end{frame}
+
+%---------------------------------
+\begin{frame}{Komposition von Formen – Motivation}
+  \textbf{Motivation:}
+  \begin{itemize}
+    \item Schon \textbf{Gauss} untersuchte in den \emph{Disquisitiones Arithmeticae} (1801)
+          die \textbf{Komposition binärer quadratischer Formen}.
+    \item Er zeigte, dass man zwei Formen mit derselben Diskriminante
+          zu einer neuen Form \textbf{komponieren} kann.
+    \item Die Konstruktion bei Gauss ist jedoch äußerst \textbf{kompliziert} 
+          und zieht sich über mehrere Paragraphen.
+  \end{itemize}
+\end{frame}
+
+%---------------------------------
+\begin{frame}[plain]
+  \begin{center}
+    \textbf{\Large Disquisitiones Arithmeticae}
+    
+    \vspace{0.5cm}
+    \includegraphics[width=0.95\textwidth]{Images/Disquisitiones 1}
+  \end{center}
+\end{frame}
+
+%---------------------------------
+\begin{frame}[plain]
+  \begin{center}
+    \textbf{\Large Disquisitiones Arithmeticae}
+    
+    \vspace{0.5cm}
+    \includegraphics[width=0.95\textwidth]{Images/Disquisitiones 2.jpg}
+  \end{center}
+\end{frame}
+
+%---------------------------------
+\begin{frame}[plain]
+  Die Rechnung, welche hierzusetzen zu weitläufig sein würde, überlassen wir dem Fleisse des Lesers.
+  \pause
+  \vspace{1cm}
+  \begin{center}
+    \includegraphics[width=0.65\textwidth]{Images/Gauss thug life.jpg}
+  \end{center}
+\end{frame}
+
+\section{Quick Review: Quadratische Zahlkörper}
+%---------------------------------
+\begin{frame}{Quick Review: Quadratische Zahlkörper}
+  Sei $D$ eine Diskriminante, $D \neq 0,1$.  \\
+  \textbf{Definition:} Quadratischer Zahlkörper
+  \[
+    K = \mathbb{Q}(\sqrt{D}).
+  \]
+
+  \vspace{0.5em}
+  \textbf{Ring der ganzen Zahlen:}
+  \[
+    \mathcal{O}_K =
+    \begin{cases}
+      \mathbb{Z}[\sqrt{D}], & D \equiv 2,3 \pmod 4 \\
+      \mathbb{Z}[\frac{1+\sqrt{D}}{2}], & D \equiv 1 \pmod 4
+    \end{cases}
+  \]
+
+  \vspace{0.5em}
+  \textbf{Bemerkungen:}
+  \begin{itemize}
+    \item $\mathcal{O}_K$ ist ein Integritätsbereich.
+    \item Ideale $I \subseteq \mathcal{O}_K$ können multipliziert werden (Sie bilden eine Halbgruppe mit Kürzungsregel).
+    \item $\mathcal{O}_K$ ist die Primidealzerlegung eindeutig.
+  \end{itemize}
+\end{frame}
+
+%---------------------------------
+\begin{frame}{Quadratische Formen $\leftrightarrow$ Ideale}
+  
+  Ideal $I$ und $J$ heißen äquivalent, wenn es $\alpha, \beta \in \mathcal{O}_K \setminus \{0\}$ gibt mit
+  \begin{align*}
+    \alpha I = \beta J.
+  \end{align*}
+  Die Äquivalenzklassen von Idealen bilden eine \textbf{Gruppe}, die \textbf{Idealklassengruppe} $\mathcal{C}(\mathcal{O}_D)$.
+  \pause
+  Sei $f = (a,b,c)$ eine primitive, positiv definite Form
+  mit Diskriminante $D<0$.
+  \pause
+
+  \vspace{0.5em}
+  \textbf{Assoziierter Körper:} $K = \mathbb{Q}(\sqrt{D})$
+
+  \pause
+  \vspace{0.5em}
+  \textbf{Wichtige Punkte:}
+  \begin{itemize}
+    \item Jede Form $f$ kann mit einem \textbf{idealen} $I_f \subset \mathcal{O}_K$ assoziiert werden:
+      \[
+        I_f = a \cdot \mathbb{Z}  +  \frac{-b+\sqrt{D}}{2} \cdot \mathbb{Z} .
+      \]
+    \pause
+    \item Zwei Formen $f, g$ sind \textbf{äquivalent} genau dann, wenn die entsprechenden Ideale
+          $I_f, I_g$ in derselben Idealklasse liegen.
+  \end{itemize}
+\end{frame}
+
+%---------------------------------
+\begin{frame}{Bijection zu Idealklassen}
+  \textbf{Theorem:}  
+  \pause
+  Es existiert eine \textbf{Bijektion} zwischen:
+  \[
+    \mathcal{F}_D
+    \longleftrightarrow 
+    \mathcal{C}(\mathcal{O}_D).
+  \]
+
+  \pause
+  \vspace{0.5em}
+  \textbf{Folgerungen:}
+  \begin{itemize}
+    \item Komposition von Formen $\leftrightarrow$ Multiplikation von Idealklassen.
+    \item Die Klassengruppe der Formen $\mathcal{F}_D$ ist isomorph zur Idealklassengruppe $\mathcal{C}(\mathcal{O}_D)$.
+    \item Damit lässt sich klassische Formentheorie elegant mit moderner Zahlkörpertheorie verbinden.
+  \end{itemize}
+\end{frame}
+
+%---------------------------------
+\begin{frame}{Klassengruppe und Anwendungen in der Kryptographie}
+  \textbf{Klassengruppe der Formen:}
+  \begin{itemize}
+    \item Gruppengröße: $\# \mathcal{F}_D = h(D)$, die Klassenzahl.
+    \item Komposition von Formen entspricht der Gruppenoperation.
+    \item Struktur: abelsch, aber teilweise kompliziert.
+  \end{itemize}
+
+  \pause
+  \vspace{0.5em}
+  \textbf{Abschätzungen der Klassenzahl $h(D)$:}
+  \begin{itemize}
+    \item Exakte Formel: $h(D) = \frac{\sqrt{|D|}}{2\pi} L(1, \chi_D)$, 
+          mit Kronecker-Symbol $\chi_D$.
+    \item Asymptotisch: $h(D) \sim \frac{\sqrt{|D|}}{\log |D|}$ für große $|D|$.
+    \item Untere Schranke: $h(D) \gg |D|^{1/2-\epsilon}$ für alle $\epsilon>0$.
+  \end{itemize}
+
+  \pause
+  \vspace{0.5em}
+  \textbf{Kryptographische Anwendungen:}
+  \begin{itemize}
+    \item Hashfunktionen auf Klassengruppen.
+    \item Public-Key Systeme (z.B. Buchmann-Williams).
+    \item Sicherheit hängt von $h(D)$ und Schwierigkeit der Faktorisierung großer Diskriminanten ab.
+    \item Komposition $\leftrightarrow$ sichere Operationen in der Gruppe.
+  \end{itemize}
+\end{frame}
+
+
+\end{document}
+
+
